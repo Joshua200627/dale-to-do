@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6A5ACD">
+
+    <style>
+        body {
+            background: #121212; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            padding-top: 50px;
+            color: #6A5ACD; 
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #6A5ACD;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        #task-input {
+            width: 250px;
+            border: 1px solid #6A5ACD;
+            padding: 10px;
+            border-radius: 8px 0 0 8px;
+            outline: none;
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            color: #6A5ACD;
+        }
+
+        button {
+            background-color: #6A5ACD;
+            color: white;
+            border: none;
+            padding: 10px 20px !important;
+            margin-left: -5px !important;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        button:hover {
+            background-color: #483D8B;
+        }
+
+        #task-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        li {
+            background: #252525;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+            color: #6A5ACD;
+        }
+
+        li:hover {
+            transform: scale(1.02);
+            background-color: #333333;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="text-center">This is my To-Do List App</h1>
+    
+    <div>
+        <input type="text" id="task-input" placeholder="Add Task">
+        <button onclick="addtask()">Add</button>
+    </div>
+
+    <ul id="task-list"></ul>
+
+    <script>
+        function addtask() {
+            const input = document.getElementById("task-input");
+            const taskList = document.getElementById("task-list");
+            const taskValue = input.value.trim();
+
+            if (taskValue) {
+                const li = document.createElement("li");
+                li.textContent = taskValue;
+                li.onclick = () => li.remove();
+                taskList.appendChild(li);
+                input.value = "";
+                input.focus();
+            }
+        }
+
+        document.getElementById("task-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                addtask();
+            }
+        });
+    </script>
+</body>
+</html>
